@@ -291,12 +291,11 @@ export default function BatchManagement() {
       if (notify) {
         try {
           const {data} = await api.post(`/integrations/prepare/cancel/${session.id}`);
-          const rawUrl = Array.isArray(data) ? data[0]?.url : data?.url;
-          const url = rawUrl ? rawUrl.replace(/\+/g, '%20') : '';
+          const url = data[0]?.url;
           if (!url) throw new Error('No Outlook link');
           if (popup && !popup.closed) popup.location.href = url;
-          else window.open(url, '_blank', 'noopener,noreferrer');
-        } catch (error) { popup?.close(); showToast(error.response?.data?.detail || 'Session cancelled. Outlook preparation failed; retry from the session card.', 'error'); }
+          else showToast('Outlook popup blocked. Open the cancellation email from the session card.', 'error');
+        } catch (error) { popup?.close(); showToast('Session cancelled. Outlook preparation failed; retry from Session History.', 'error'); }
       }
     },
     onSuccess: async () => {
@@ -339,8 +338,7 @@ export default function BatchManagement() {
       if (prepareOutlook) {
         try {
           const prepared = await api.post(`/integrations/prepare/calendar/${response.data.id}`);
-          const rawUrl = Array.isArray(prepared.data) ? prepared.data[0]?.url : prepared.data?.url;
-          const eventUrl = rawUrl ? rawUrl.replace(/\+/g, '%20') : '';
+          const eventUrl = Array.isArray(prepared.data) ? prepared.data[0]?.url : prepared.data?.url;
           if (eventUrl && outlookWindowRef.current && !outlookWindowRef.current.closed) {
             outlookWindowRef.current.location.href = eventUrl;
           } else if (eventUrl) {
@@ -778,9 +776,7 @@ export default function BatchManagement() {
                         >
                           <div className="batch-session-info">
                             <strong>{session.title}</strong>
-                            {!isCompleted && (
-                              <MicrosoftDrafts kind={isCancelled ? "cancel" : "calendar"} id={session.id} auto={false} />
-                            )}
+                            <MicrosoftDrafts kind={session.status === "cancelled" ? "cancel" : "calendar"} id={session.id} auto={false} />
                             <span>
                               {new Date(session.sessionDate).toLocaleDateString()} · {session.startTime}–{session.endTime}
                             </span>
@@ -799,21 +795,23 @@ export default function BatchManagement() {
                             {isCancelled && (
                               <span className="text-xs text-rose-700">Attendance cannot be marked for cancelled sessions.</span>
                             )}
-                            {!isCompleted && (
+                            
+                            {isFutureScheduledSession(session) && (
                               <div className="mt-2 flex flex-wrap gap-2" onClick={(event) => event.stopPropagation()}>
-                                {!isCancelled && (
-                                  <button
-                                    type="button"
-                                    className="btn btn-secondary"
-                                    disabled={cancelSessionMutation.isPending || deleteSessionMutation.isPending}
-                                    onClick={() => {
-                                      setCancelNotifyOutlook(false);
-                                      setSessionToCancel(session);
-                                    }}
-                                  >
-                                    <Ban className="mr-1 h-4 w-4" /> Cancel Session
-                                  </button>
-                                )}
+                                <button
+                                  type="button"
+                                  className="btn btn-secondary"
+                                  disabled={cancelSessionMutation.isPending || deleteSessionMutation.isPending}
+                                  onClick={() => {
+                                    if (window.confirm(`Cancel the upcoming session "${session.title}"? It will remain visible in session history as Cancelled.`)) {
+                                      const notify = window.confirm('Prepare an Outlook cancellation email for the original trainees?');
+                                      const popup = notify ? window.open('about:blank', '_blank') : null;
+                                      cancelSessionMutation.mutate({session, notify, popup});
+                                    }
+                                  }}
+                                >
+                                  <Ban className="mr-1 h-4 w-4" /> Cancel Session
+                                </button>
                                 <button
                                   type="button"
                                   className="btn btn-danger"

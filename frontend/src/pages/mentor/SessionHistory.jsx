@@ -287,12 +287,7 @@ export default function SessionHistory() {
                     <td className="px-4 py-2 tabular-nums text-slate-600 text-xs whitespace-nowrap">
                       {formatDateShort(session.sessionDate)}
                     </td>
-                    <td className="px-4 py-2 font-semibold text-slate-800">
-                      {session.title}
-                      {!isCompleted && (
-                        <MicrosoftDrafts kind={isCancelled ? "cancel" : "calendar"} id={session.id} />
-                      )}
-                    </td>
+                    <td className="px-4 py-2 font-semibold text-slate-800">{session.title}<MicrosoftDrafts kind={session.status === "cancelled" ? "cancel" : "calendar"} id={session.id} /></td>
                     <td className="px-4 py-2 text-slate-600 text-xs">{session.batchName || '—'}</td>
                     <td className="px-4 py-2 text-xs text-slate-500 capitalize">
                       {session.format === 'in-person' && session.location ? (

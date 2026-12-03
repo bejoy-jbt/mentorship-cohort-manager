@@ -152,9 +152,7 @@ export default function SessionScheduling() {
             <div className="sessions-list">
               {sessions.map((session) => (
                 <Card key={session.id} clickable>
-                  {session.status !== 'completed' && (
-                    <MicrosoftDrafts kind={session.status === "cancelled" ? "cancel" : "calendar"} id={session.id} auto={preparedId===session.id} />
-                  )}
+                  <MicrosoftDrafts kind={session.status === "cancelled" ? "cancel" : "calendar"} id={session.id} auto={preparedId===session.id} />
                   <div className="session-item">
                     <div className="session-header">
                       <div>

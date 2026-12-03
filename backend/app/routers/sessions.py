@@ -713,7 +713,7 @@ async def cancel_session(
     db: AsyncIOMotorDatabase = Depends(get_database)
 ):
     await require_resource_open(db, "sessions", session_id)
-    """Cancel a scheduled session while retaining its history."""
+    """Cancel a future scheduled session while retaining its history."""
     try:
         try:
             session_oid = ObjectId(session_id)
@@ -751,7 +751,7 @@ async def delete_session(
     db: AsyncIOMotorDatabase = Depends(get_database)
 ):
     await require_resource_open(db, "sessions", session_id)
-    """Delete a non-completed session and its attendance records."""
+    """Delete only a future scheduled session and its attendance records."""
     try:
         try:
             session_oid = ObjectId(session_id)

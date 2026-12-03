@@ -1,4 +1,3 @@
-import logging
 from app.core.readonly import require_open, require_resource_open
 from typing import Optional
 from fastapi import APIRouter, Depends, Query, HTTPException, Response, status
