@@ -12,8 +12,9 @@ import { EmptyState } from '../../components/EmptyState';
 import { Modal } from '../../components/Modal';
 import { DataTable, PersonCell } from '../../components/DataTable';
 import { AllocateNomineesModal } from '../../components/AllocateNomineesModal';
+import { BackLink } from '../../components/PageLayout';
 import { 
-  ArrowLeft, Calendar, Award, Users, Settings, UserPlus, 
+  Calendar, Award, Users, Settings, UserPlus,
   KeyRound, CheckCircle2, Lock, Sparkles, BookOpen, Check,
   ChevronDown, ChevronUp, Edit3, Clock, Plus, Trash2, AlertCircle,
   UserCheck, ShieldCheck, Search, Filter, X, Eye, MessageSquare,
@@ -729,13 +730,7 @@ export function CohortDetail() {
     <div className="space-y-8" onClickCapture={e => { if (isLocked) blockReadOnly(e); }} onSubmitCapture={e => { if (isLocked) { e.preventDefault(); e.stopPropagation(); } }}>
       {/* Back button & Breadcrumb */}
       <div>
-        <Link
-          to="/admin/cohorts"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors mb-3"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Cohorts</span>
-        </Link>
+        <BackLink to="/admin/cohorts">Back to Cohorts</BackLink>
 
         {/* Cohort Header Card */}
         <section className="border-b border-slate-200 pb-5">

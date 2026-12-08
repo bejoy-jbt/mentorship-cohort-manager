@@ -7,7 +7,8 @@ import { Card, CardHeader, CardTitle, CardBody, CardFooter } from '../../compone
 import { Badge } from '../../components/Badge';
 import { SkeletonCard } from '../../components/SkeletonCard';
 import { EmptyState } from '../../components/EmptyState';
-import { ArrowLeft, UserPlus, Award, Users, CheckCircle, Mail, Briefcase, Hash } from 'lucide-react';
+import { UserPlus, Award, Users, CheckCircle, Mail, Briefcase, Hash } from 'lucide-react';
+import { BackLink } from '../../components/PageLayout';
 
 const traineeCities = [
   { city: 'Ahmedabad', country: 'India', timezone: 'Asia/Kolkata' },
@@ -167,13 +168,7 @@ export function CohortNominate() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <Link
-          to="/nominator/cohorts"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors mb-3"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to My Cohorts</span>
-        </Link>
+        <BackLink to="/nominator/cohorts">Back to My Cohorts</BackLink>
 
         <Card className="border-purple-100 bg-gradient-to-r from-white via-white to-purple-50/30">
           <CardBody className="p-6">

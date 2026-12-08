@@ -129,8 +129,9 @@ export default function PasswordReset() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white shadow-lg shadow-emerald-500/25">
             <GraduationCap className="h-7 w-7" />
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Mentorship Cohort Manager</h1>
-          <p className="mt-1 text-sm text-slate-500">Secure your account before continuing</p>
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Starforge</h1>
+          <p className="mt-1 text-sm text-slate-500">Where engineers are forged.</p>
+          <p className="mt-1 text-xs text-slate-500">Secure your account before continuing</p>
         </div>
 
         <Card className="shadow-soft-hover">

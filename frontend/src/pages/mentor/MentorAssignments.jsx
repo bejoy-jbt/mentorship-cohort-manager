@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, CalendarClock, ClipboardList, Plus, Trash2 } from 'lucide-react';
+import { CalendarClock, ClipboardList, Plus, Trash2 } from 'lucide-react';
+import { BackLink } from '../../components/PageLayout';
 import api from '../../api/client';
 import { EmptyState } from '../../components/EmptyState';
 import MicrosoftDrafts from '../../components/MicrosoftDrafts';
@@ -167,15 +168,15 @@ export default function MentorAssignments() {
   const minDeadline = localDateTimeValue(new Date());
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
-      <Link to={backPath} className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900"><ArrowLeft className="h-4 w-4" /> Back to cohort</Link>
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
+    <main className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
+      <BackLink to={backPath}>Back to cohort</BackLink>
+      <header className="app-page-header">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-emerald-700">{activeCohort?.name || 'Mentor workspace'}</p>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900">Batch Assignments</h1>
-          <p className="mt-1 text-sm text-slate-500">Create batch-specific work, set deadlines, and record trainee scores out of 10.</p>
+          <p className="app-page-eyebrow">{activeCohort?.name || 'Mentor workspace'}</p>
+          <h1 className="app-page-title">Batch Assignments</h1>
+          <p className="app-page-description">Create batch-specific work, set deadlines, and record trainee scores out of 10.</p>
         </div>
-        <button type="button" onClick={() => setIsCreateOpen(true)} disabled={!batchId} className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"><Plus className="h-4 w-4" />Create Assignment</button>
+        <button type="button" onClick={() => setIsCreateOpen(true)} disabled={!batchId} className="app-primary-button"><Plus className="h-4 w-4" />Create Assignment</button>
       </header>
 
       <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">

@@ -137,20 +137,24 @@ export default function NominatorDashboard() {
   ];
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Nominations</h1>
-        <p className="text-sm text-slate-500 mt-1">
-          Nominate trainees and mentors. Your administrator reviews every nomination and decides where each person joins.
-        </p>
-      </div>
+    <div className="space-y-6">
+      <header className="app-page-header">
+        <div>
+          <h1 className="app-page-title">Nominations</h1>
+          <p className="app-page-description">
+            Nominate trainees and mentors. Your administrator reviews every nomination and decides where each person joins.
+          </p>
+        </div>
+      </header>
 
-      <div className="flex items-center gap-2 border-b border-slate-200">
+      <div className="flex items-center gap-2 border-b border-slate-200 overflow-x-auto" role="tablist" aria-label="Nomination categories">
         {tabs.map(({ key, label, icon: Icon }) => (
           <button
             key={key}
             onClick={() => setActiveTab(key)}
-            className={`pb-3 px-4 text-xs font-bold flex items-center gap-2 border-b-2 transition-all ${
+            role="tab"
+            aria-selected={activeTab === key}
+            className={`pb-3 px-4 text-xs font-bold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
               activeTab === key
                 ? 'border-emerald-600 text-emerald-700'
                 : 'border-transparent text-slate-500 hover:text-slate-800'

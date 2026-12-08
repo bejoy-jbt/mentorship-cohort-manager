@@ -11,27 +11,26 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-3">
 
           {/* Logo / Title */}
-          <div className="flex items-center gap-8">
-            <Link to="/" className="flex items-center gap-2.5 group">
+          <Link to="/" className="group flex shrink-0 items-center gap-2.5 py-2">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform">
                 <GraduationCap className="w-5 h-5" />
               </div>
               <div>
                 <span className="font-extrabold text-base tracking-tight text-slate-800 block">
-                  Cohort<span className="text-emerald-600">Manager</span>
+                  Star<span className="text-emerald-600">forge</span>
                 </span>
                 <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider block -mt-0.5">
-                  Mentorship Hub
+                  Where engineers are forged.
                 </span>
               </div>
-            </Link>
+          </Link>
 
-            {/* Nav Links based on Role */}
-            <nav className={`${role === 'mentor' ? 'flex' : 'hidden md:flex'} items-center gap-1`}>
+          {/* Role navigation stays visible on small screens and wraps instead of disappearing. */}
+          <nav aria-label="Main navigation" className="order-3 flex w-full flex-wrap items-center gap-1 border-t border-slate-100 py-2 md:order-none md:w-auto md:flex-nowrap md:border-0 md:py-0">
               {role === 'admin' && (
                 <>
                   <Link
@@ -114,11 +113,10 @@ export function Navbar() {
                   Nominations
                 </Link>
               )}
-            </nav>
-          </div>
+          </nav>
 
           {/* User Profile & Logout */}
-          <div className="flex items-center gap-3">
+          <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
             <div className="flex items-center gap-2.5 pl-3 border-l border-slate-200">
               <div className="text-right hidden sm:block">
                 <div className="text-xs font-bold text-slate-800 leading-tight">
@@ -134,6 +132,7 @@ export function Navbar() {
             <button
               onClick={logout}
               title="Sign out"
+              aria-label="Sign out"
               className="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
             >
               <LogOut className="w-5 h-5" />

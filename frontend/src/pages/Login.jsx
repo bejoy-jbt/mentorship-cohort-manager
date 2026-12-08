@@ -59,10 +59,10 @@ export function Login() {
             <GraduationCap className="w-7 h-7" />
           </div>
           <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-            Mentorship Cohort Manager
+            Starforge
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Sign in to manage training tracks, cohorts, and weekly reviews
+            Where engineers are forged.
           </p>
         </div>
 

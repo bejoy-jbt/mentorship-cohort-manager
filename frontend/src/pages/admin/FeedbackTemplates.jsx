@@ -168,14 +168,14 @@ export function FeedbackTemplates() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <header className="app-page-header">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="app-page-title">
             Feedback Form Templates
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="app-page-description">
             Design dynamic evaluation forms with rating scales, text notes, and select options for weekly reviews
           </p>
         </div>
@@ -184,12 +184,12 @@ export function FeedbackTemplates() {
             resetBuilder();
             setIsBuilderOpen(true);
           }}
-          className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-sm flex items-center gap-2 transition-all shrink-0"
+          className="app-primary-button shrink-0"
         >
           <PlusCircle className="w-4 h-4" />
           <span>New Feedback Template</span>
         </button>
-      </div>
+      </header>
 
       {/* Template list */}
       {isLoading ? (

@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Ban, CalendarDays, Clock3, MapPin, Trash2, Video, Users, ChevronDown } from 'lucide-react';
+import { BackLink } from '../../components/PageLayout';
 import api from '../../api/client';
 import { Modal } from '../../components/Modal';
 import { DataTable, PersonCell } from '../../components/DataTable';
@@ -159,19 +160,11 @@ export default function SessionHistory() {
   const completedCount = sessions.filter((session) => session.status === 'completed').length;
 
   return (
-    <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 space-y-4">
 
       {/* ── Page header ── */}
-      <Link
-        to={cohortId ? `/mentor/dashboard?cohortId=${encodeURIComponent(cohortId)}` : '/mentor/dashboard'}
-        className="mb-1 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900"
-      >
-        <ArrowLeft className="h-4 w-4" /> Back to trainees
-      </Link>
-      <div className="flex items-center justify-between py-2 border-b border-slate-200 mb-0">
-        <div><span className="text-xs font-bold uppercase tracking-wider text-slate-500">Session History</span>{selectedCohort && <p className="mt-0.5 text-xs text-slate-400">{selectedCohort.name}</p>}</div>
-        <p className="text-[11px] text-slate-400">Review scheduled and completed sessions across your batches.</p>
-      </div>
+      <BackLink to={cohortId ? `/mentor/dashboard?cohortId=${encodeURIComponent(cohortId)}` : '/mentor/dashboard'}>Back to trainees</BackLink>
+      <header className="app-page-header"><div><p className="app-page-eyebrow">{selectedCohort?.name || 'Mentor workspace'}</p><h1 className="app-page-title">Session History</h1><p className="app-page-description">Review scheduled and completed sessions across your batches.</p></div></header>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 py-2.5">
         <label htmlFor="session-history-cohort" className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Cohort</label>

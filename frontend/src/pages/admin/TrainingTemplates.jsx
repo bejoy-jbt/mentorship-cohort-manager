@@ -290,12 +290,12 @@ export function TrainingTemplates() {
   );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between py-2 border-b border-slate-200">
+      <header className="app-page-header">
         <div>
-          <h1 className="text-sm font-bold text-slate-900 tracking-tight">Training Track Templates</h1>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <h1 className="app-page-title">Training Track Templates</h1>
+          <p className="app-page-description">
             Multi-week training curricula. When applied to a cohort, a fresh independent copy is generated.
           </p>
         </div>
@@ -304,12 +304,12 @@ export function TrainingTemplates() {
             resetBuilder();
             setIsBuilderOpen(true);
           }}
-          className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-all shrink-0"
+          className="app-primary-button shrink-0"
         >
           <PlusCircle className="w-3.5 h-3.5" />
           <span>New Training Template</span>
         </button>
-      </div>
+      </header>
 
       {/* Templates Table */}
       {isLoading ? (

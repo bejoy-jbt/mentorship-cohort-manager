@@ -3,7 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router-dom';
 import api from '../../api/client';
 import { EmptyState } from '../../components/EmptyState';
-import { ArrowLeft, BookOpen, CalendarDays } from 'lucide-react';
+import { BackLink } from '../../components/PageLayout';
+import { BookOpen, CalendarDays } from 'lucide-react';
 
 export function MentorPlan() {
   const [params] = useSearchParams();
@@ -50,16 +51,14 @@ export function MentorPlan() {
   const totalHours = weeks.reduce((total, week) => total + (week.courses || []).reduce((hours, course) => hours + (course.durationHrs || 0), 0), 0);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
-      <Link to={cohortId ? `/mentor/dashboard?cohortId=${cohortId}` : '/mentor/dashboard'} className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900">
-        <ArrowLeft className="h-4 w-4" /> Back to trainees
-      </Link>
+    <main className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
+      <BackLink to={cohortId ? `/mentor/dashboard?cohortId=${encodeURIComponent(cohortId)}` : '/mentor/dashboard'}>Back to trainees</BackLink>
 
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
+      <header className="app-page-header">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">{plan.cohortName || 'Cohort curriculum'}</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">{plan.name || 'Allocated Training Plan'}</h1>
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500"><CalendarDays className="h-4 w-4" />{plan.cohortDates || 'Training plan'}</p>
+          <p className="app-page-eyebrow">{plan.cohortName || 'Cohort curriculum'}</p>
+          <h1 className="app-page-title">{plan.name || 'Allocated Training Plan'}</h1>
+          <p className="app-page-description flex items-center gap-1.5"><CalendarDays className="h-4 w-4" />{plan.cohortDates || 'Training plan'}</p>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <div><span className="text-xs text-slate-500">Duration</span><p className="font-semibold text-slate-900">{plan.totalWeeks || weeks.length} weeks <span className="font-normal text-slate-500">({coreWeeks} core{bufferWeeks ? ` · ${bufferWeeks} buffer` : ''})</span></p></div>

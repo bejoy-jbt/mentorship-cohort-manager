@@ -282,17 +282,17 @@ export function AdminReports() {
 
   return (
     <main className="admin-reports-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-7">
-      <div className="report-builder flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <header className="report-builder app-page-header">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900">Reports</h1>
-          <p className="text-slate-500 mt-1">Build a cohort report, choose what it contains, then preview or save it.</p>
+          <h1 className="app-page-title">Reports</h1>
+          <p className="app-page-description">Build a cohort report, choose what it contains, then preview or save it.</p>
         </div>
         {report && (
-          <button type="button" onClick={downloadReport} className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700">
+          <button type="button" onClick={downloadReport} className="app-secondary-button">
             <Printer className="w-4 h-4" /> Print / Save as PDF
           </button>
         )}
-      </div>
+      </header>
 
       <Card className="report-builder">
         <CardBody className="p-5 sm:p-6">

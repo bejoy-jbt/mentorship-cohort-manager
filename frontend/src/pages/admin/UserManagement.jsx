@@ -127,18 +127,18 @@ export default function UserManagement() {
 
   return (
     <div className="user-management-page">
-      <div className="user-management-header">
+      <header className="user-management-header app-page-header">
         <div>
-          <h1>User Management</h1>
-          <p>Create and manage user accounts</p>
+          <h1 className="app-page-title">User Management</h1>
+          <p className="app-page-description">Create and manage user accounts</p>
         </div>
         <button 
-          className="btn btn-primary"
+          className="app-primary-button shrink-0"
           onClick={() => setShowCreateModal(true)}
         >
           + Create User
         </button>
-      </div>
+      </header>
 
       <div className="user-management-filters">
         <button 

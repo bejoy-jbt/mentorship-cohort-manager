@@ -1,33 +1,26 @@
 .user-management-page {
-  padding: 40px 20px;
-  max-width: 1200px;
-  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
 }
 
 .user-management-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 40px;
-  gap: 20px;
+  margin-bottom: 0;
 }
 
 .user-management-header h1 {
-  font-size: 32px;
-  font-weight: 700;
-  color: #1a202c;
   margin: 0;
 }
 
 .user-management-header p {
-  color: #718096;
-  margin: 8px 0 0;
+  margin: 4px 0 0;
 }
 
 .user-management-filters {
   display: flex;
   gap: 12px;
-  margin-bottom: 30px;
+  margin-bottom: 0;
   flex-wrap: wrap;
 }
 
@@ -49,9 +42,9 @@
 }
 
 .filter-btn.active {
-  background-color: #667eea;
+  background-color: #047857;
   color: white;
-  border-color: #667eea;
+  border-color: #047857;
 }
 
 .users-grid {
@@ -211,8 +204,8 @@
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
 }
 
 .modal-actions {
@@ -233,12 +226,12 @@
 }
 
 .modal-actions .btn-primary {
-  background-color: #667eea;
+  background-color: #047857;
   color: white;
 }
 
 .modal-actions .btn-primary:hover {
-  background-color: #5568d3;
+  background-color: #065f46;
 }
 
 .modal-actions .btn-secondary {
@@ -290,7 +283,7 @@
 
 .copy-btn {
   padding: 8px 14px;
-  background-color: #667eea;
+  background-color: #047857;
   color: white;
   border: none;
   border-radius: 6px;
@@ -302,7 +295,7 @@
 }
 
 .copy-btn:hover {
-  background-color: #5568d3;
+  background-color: #065f46;
 }
 
 .warning-section {
@@ -342,12 +335,9 @@
 }
 
 @media (max-width: 768px) {
-  .user-management-page {
-    padding: 20px;
-  }
-
   .user-management-header {
     flex-direction: column;
+    align-items: stretch;
   }
 
   .user-management-header .btn {

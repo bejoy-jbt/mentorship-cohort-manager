@@ -91,25 +91,25 @@ export function Nominators() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <header className="app-page-header">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="app-page-title">
             Nominator Management
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="app-page-description">
             Create nominator users and assign them to specific cohorts so they can submit mentor and trainee nominations
           </p>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-sm flex items-center gap-2 transition-all shrink-0"
+          className="app-primary-button shrink-0"
         >
           <PlusCircle className="w-4 h-4" />
           <span>New Nominator</span>
         </button>
-      </div>
+      </header>
 
       {/* Grid */}
       {isLoading ? (

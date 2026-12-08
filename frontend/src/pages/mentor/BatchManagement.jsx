@@ -8,7 +8,8 @@ import { useToast } from '../../context/ToastContext';
 import { Card } from '../../components/Card';
 import { Modal } from '../../components/Modal';
 import { DataTable, PersonCell } from '../../components/DataTable';
-import { ArrowLeft, Ban, Trash2 } from 'lucide-react';
+import { BackLink } from '../../components/PageLayout';
+import { ArrowRight, Ban, Trash2, Plus } from 'lucide-react';
 import { requireArrayResponse } from '../../utils/arrayResponse';
 import '../../styles/BatchManagement.css';
 
@@ -199,7 +200,6 @@ export default function BatchManagement() {
   });
   const hasCohortAccessError = cohortAccessDeactivated
     || batchesQueryError?.response?.data?.code === 'COHORT_ACCESS_INACTIVE';
-
   // Create batch mutation
   const createMutation = useMutation({
     mutationFn: async (data) => {
@@ -460,60 +460,56 @@ export default function BatchManagement() {
   };
 
   return (
-    <div className="batch-management-page" onClickCapture={e => { if (selectedCohort?.status === "closed") blockReadOnly(e); }} onSubmitCapture={e => { if (selectedCohort?.status === "closed") { e.preventDefault(); e.stopPropagation(); } }}>
-      <Link
-        to={cohortId ? `/mentor/dashboard?cohortId=${encodeURIComponent(cohortId)}` : '/mentor/dashboard'}
-        className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-slate-900"
-      >
-        <ArrowLeft className="h-4 w-4" /> Back to trainees
-      </Link>
-      {selectedCohort?.status === "closed" && <p>Closed cohort — read-only.</p>}
-      <div className="page-header">
-        <h1>Batch Management</h1>
-        <p>Organize trainees into groups for training</p>
-      </div>
-
-      {/* Cohort Selector */}
-      <Card className="mentor-cohort-card">
-        {cohortsLoading ? (
-          <p className="loading-text">Loading your cohort...</p>
-        ) : availableCohorts.length === 1 ? (
-          <div className="mentor-selected-cohort">
-            <span className="mentor-selected-cohort-label">Your Cohort</span>
-            <strong>{availableCohorts[0].name}</strong>
-            <span className="mentor-selected-cohort-dates">
-              {availableCohorts[0].startDate || 'Start date not set'}
-              {availableCohorts[0].endDate ? ` – ${availableCohorts[0].endDate}` : ''}
-            </span>
-          </div>
-        ) : availableCohorts.length > 1 ? (
-          <div className="cohort-selector" data-readonly-allow>
-            <label htmlFor="cohort-select">Select Cohort</label>
-            <select
-              id="cohort-select"
-              value={cohortId}
-              onChange={(e) => {
-                setCohortId(e.target.value);
-                setSearchParams(e.target.value ? { cohortId: e.target.value } : {});
-                setSelectedTraineeIds([]);
-                setTraineeSearch('');
-                setTraineeLocationFilter('');
-              }}
-            >
-              <option value="">Choose a cohort...</option>
-              {availableCohorts.map((cohort) => (
-                <option key={cohort.id} value={cohort.id}>
-                  {cohort.name}{cohort.accessActive === false ? ' — Access deactivated' : ''}
-                </option>
-              ))}
-            </select>
-          </div>
-        ) : (
-          <div className="empty-state">
-            <p>No cohort is linked to your mentor profile yet.</p>
-          </div>
-        )}
-      </Card>
+    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8" onClickCapture={e => { if (selectedCohort?.status === "closed") blockReadOnly(e); }} onSubmitCapture={e => { if (selectedCohort?.status === "closed") { e.preventDefault(); e.stopPropagation(); } }}>
+      <BackLink to="/mentor/dashboard">Back to My Cohorts</BackLink>
+      <header className="app-page-header">
+        <div>
+          <p className="app-page-eyebrow">{selectedCohort?.status || 'Training groups'}</p>
+          <h1 className="app-page-title">Batch Management</h1>
+          <p className="app-page-description">Organize cohort trainees into training groups.</p>
+        </div>
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-end">
+          {cohortsLoading ? (
+            <p className="py-2 text-sm text-slate-500">Loading cohorts…</p>
+          ) : availableCohorts.length === 1 ? (
+            <div className="min-w-48 pb-1">
+              <span className="block text-[10px] font-bold uppercase tracking-wide text-slate-500">Selected cohort</span>
+              <span className="mt-1 block max-w-64 truncate text-sm font-semibold text-slate-800" title={availableCohorts[0].name}>{availableCohorts[0].name}</span>
+              <span className="mt-0.5 block text-[11px] text-slate-500">{availableCohorts[0].startDate || 'Start date not set'}{availableCohorts[0].endDate ? ` – ${availableCohorts[0].endDate}` : ''}</span>
+            </div>
+          ) : availableCohorts.length > 1 ? (
+            <div className="w-full sm:w-64" data-readonly-allow>
+              <label htmlFor="cohort-select" className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-slate-500">Select Cohort</label>
+              <select
+                id="cohort-select"
+                value={cohortId}
+                onChange={(e) => {
+                  setCohortId(e.target.value);
+                  setSearchParams(e.target.value ? { cohortId: e.target.value } : {});
+                  setSelectedTraineeIds([]);
+                  setTraineeSearch('');
+                  setTraineeLocationFilter('');
+                }}
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15"
+              >
+                <option value="">Choose a cohort...</option>
+                {availableCohorts.map((cohort) => (
+                  <option key={cohort.id} value={cohort.id}>
+                    {cohort.name}{cohort.accessActive === false ? ' — Access deactivated' : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : (
+            <p className="py-2 text-sm text-slate-500">No cohort is linked to your mentor profile yet.</p>
+          )}
+          {cohortId && selectedCohort && !hasCohortAccessError && (
+            <button className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50" onClick={() => setShowCreateModal(true)} disabled={cohortsLoading || selectedCohort.status === 'closed'}>
+              <Plus className="h-4 w-4" /> Create Batch
+            </button>
+          )}
+        </div>
+      </header>
 
       {cohortId && (
         <>
@@ -525,69 +521,56 @@ export default function BatchManagement() {
                   The administrator has deactivated your access to {selectedCohort?.name || 'this cohort'}.
                   You can no longer view its trainees, batches, or create new batches. Contact the administrator if you need access restored.
                 </p>
-                <Link to="/mentor/dashboard" className="btn btn-secondary mt-4 inline-flex">Back to My Cohorts</Link>
               </div>
             </Card>
           ) : (
             <>
-              {/* Controls */}
-              <div className="batch-controls">
-                <button
-                  className="btn btn-primary"
-                  onClick={() => setShowCreateModal(true)}
-                >
-                  + Create Batch
-                </button>
-              </div>
-
               {/* Batches List */}
-              {isLoading ? (
-            <Card>
-              <p className="loading-text">Loading batches...</p>
-            </Card>
-          ) : batchesError ? (
-            <Card>
-              <div className="empty-state">
-                <p>{batchesQueryError?.response?.data?.detail || 'Could not load batches.'}</p>
-                <button className="btn btn-secondary mt-3" onClick={() => refetchBatches()}>Retry</button>
-              </div>
-            </Card>
-          ) : !batches || batches.length === 0 ? (
-            <Card>
-              <div className="empty-state">
-                <p>No batches found. Create one to get started.</p>
-              </div>
-            </Card>
-          ) : (
-            <div className="overflow-x-auto border-y border-slate-200">
-              <table className="w-full min-w-[680px] text-left text-sm">
-                <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  <tr>
-                    <th className="px-4 py-3">Batch</th>
-                    <th className="px-4 py-3">Trainees</th>
-                    <th className="px-4 py-3">Average progress</th>
-                    <th className="px-4 py-3">Period</th>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3 text-right">Manage</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200">
-                  {batches.map((batch) => (
-                    <tr key={batch.id} className="hover:bg-slate-50/70">
-                      <th scope="row" className="px-4 py-3 font-semibold text-slate-900">{batch.name}</th>
-                      <td className="px-4 py-3 tabular-nums text-slate-700">{batch.traineeCount}</td>
-                      <td className="px-4 py-3">
-                        <div className="flex items-center gap-2"><div className="h-1.5 w-20 overflow-hidden rounded bg-slate-200"><div className="h-full rounded bg-indigo-600" style={{ width: `${Math.max(0, Math.min(100, Number(batch.progress) || 0))}%` }} /></div><span className="tabular-nums text-slate-700">{Math.round(batch.progress || 0)}%</span></div>
-                      </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-slate-600">{batch.startDate ? new Date(batch.startDate).toLocaleDateString() : '—'}{batch.endDate ? ` – ${new Date(batch.endDate).toLocaleDateString()}` : ''}</td>
-                      <td className="px-4 py-3"><span className="font-medium capitalize text-slate-600">{batch.status || 'active'}</span></td>
-                      <td className="px-4 py-3 text-right"><button className="font-semibold text-indigo-700 hover:text-indigo-900" onClick={() => handleViewBatch(batch)}>Open batch →</button></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-              )}
+              <section>
+                <div className="flex items-center justify-between border-b border-slate-200 py-3">
+                  <h2 className="text-sm font-bold uppercase tracking-wide text-slate-600">Batches</h2>
+                  {!isLoading && !batchesError && <span className="text-xs text-slate-500">{batches.length} records</span>}
+                </div>
+                {isLoading ? (
+                  <p className="py-8 text-center text-sm text-slate-500">Loading batches…</p>
+                ) : batchesError ? (
+                  <div className="py-8 text-center">
+                    <p className="text-sm text-rose-700">{batchesQueryError?.response?.data?.detail || 'Could not load batches.'}</p>
+                    <button className="mt-3 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" onClick={() => refetchBatches()}>Retry</button>
+                  </div>
+                ) : !batches || batches.length === 0 ? (
+                  <p className="py-8 text-center text-sm text-slate-500">No batches yet. Create a batch to organize assigned trainees.</p>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[820px] text-left text-sm">
+                      <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+                        <tr>
+                          <th className="px-4 py-3">Batch</th>
+                          <th className="px-4 py-3">Trainees</th>
+                          <th className="px-4 py-3">Average progress</th>
+                          <th className="px-4 py-3">Period</th>
+                          <th className="px-4 py-3">Status</th>
+                          <th className="px-4 py-3 text-right">Manage</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {batches.map((batch) => (
+                          <tr key={batch.id} className="hover:bg-slate-50">
+                            <th scope="row" className="px-4 py-3 font-semibold text-slate-900">{batch.name}</th>
+                            <td className="px-4 py-3 tabular-nums text-slate-700">{batch.traineeCount}</td>
+                            <td className="px-4 py-3">
+                              <div className="flex min-w-[130px] items-center gap-2"><div className="h-1.5 w-20 overflow-hidden rounded bg-slate-200"><div className="h-full rounded bg-indigo-600" style={{ width: `${Math.max(0, Math.min(100, Number(batch.progress) || 0))}%` }} /></div><span className="tabular-nums text-slate-700">{Math.round(batch.progress || 0)}%</span></div>
+                            </td>
+                            <td className="whitespace-nowrap px-4 py-3 text-slate-600">{batch.startDate ? new Date(batch.startDate).toLocaleDateString() : '—'}{batch.endDate ? ` – ${new Date(batch.endDate).toLocaleDateString()}` : ''}</td>
+                            <td className={`px-4 py-3 font-semibold capitalize ${batch.status === 'active' ? 'text-emerald-700' : 'text-slate-500'}`}>{batch.status || 'active'}</td>
+                            <td className="px-4 py-3 text-right"><button className="whitespace-nowrap font-semibold text-indigo-700 hover:text-indigo-900" onClick={() => handleViewBatch(batch)}>Open batch <ArrowRight className="inline h-4 w-4" /></button></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
             </>
           )}
         </>
@@ -1255,6 +1238,6 @@ export default function BatchManagement() {
           </div>
         )}
       </Modal>
-    </div>
+    </main>
   );
 }

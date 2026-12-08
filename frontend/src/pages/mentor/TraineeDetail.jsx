@@ -11,8 +11,9 @@ import { ProgressBar } from '../../components/ProgressBar';
 import { SkeletonCard } from '../../components/SkeletonCard';
 import { EmptyState } from '../../components/EmptyState';
 import { MentorEvaluationModal } from '../../components/MentorEvaluationModal';
+import { BackLink } from '../../components/PageLayout';
 import { 
-  ArrowLeft, CheckCircle2, Circle, Clock, MessageSquare, 
+  CheckCircle2, Circle, Clock, MessageSquare,
   Send, Calendar, Star, Check, ChevronRight, CheckCheck,
   ClipboardList, AlertCircle, Sparkles, Award, ArrowRight, UserX
 } from 'lucide-react';
@@ -263,13 +264,7 @@ export function TraineeDetail() {
     <div className="space-y-8" onClickCapture={e => { if (trainee?.cohort?.status === "closed") blockReadOnly(e); }} onSubmitCapture={e => { if (trainee?.cohort?.status === "closed") { e.preventDefault(); e.stopPropagation(); } }}>
       {/* Back button & Trainee Header Card */}
       <div>
-        <Link
-          to={cohortId ? `/mentor/dashboard?cohortId=${cohortId}` : '/mentor/dashboard'}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors mb-3"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to My Trainees</span>
-        </Link>
+        <BackLink to={cohortId ? `/mentor/dashboard?cohortId=${encodeURIComponent(cohortId)}` : '/mentor/dashboard'}>Back to My Trainees</BackLink>
 
         <Card className="rounded-none border-x-0 border-t-0 border-b border-slate-200 bg-transparent shadow-none">
           <CardBody className="p-0 pb-5">
