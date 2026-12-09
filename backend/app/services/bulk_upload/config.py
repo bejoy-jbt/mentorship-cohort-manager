@@ -42,12 +42,12 @@ BULK_CONFIGS = {
         location_required=True,
         example_row=(
             "Example Trainee (delete this row)",
-            "example.trainee@mphasis.com",
+            "example.trainee@example.com",
             "0000000",
             "Bengaluru, India",
             "Asia/Kolkata",
         ),
-        example_email="example.trainee@mphasis.com",
+        example_email="example.trainee@example.com",
     ),
     "mentors": BulkKindConfig(
         kind="mentors",
@@ -65,12 +65,12 @@ BULK_CONFIGS = {
         location_required=False,
         example_row=(
             "Example Mentor (delete this row)",
-            "example.mentor@mphasis.com",
+            "example.mentor@example.com",
             "0000000",
             "Austin, USA",
             "America/Chicago",
         ),
-        example_email="example.mentor@mphasis.com",
+        example_email="example.mentor@example.com",
     ),
 }
 
